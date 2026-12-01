@@ -1,13 +1,4 @@
----
-title: C++ Coding Guidelines
-date: 2025-09-15
-categories:
-  - "Programming"
-tags:
-  - "reference"
-  - "c++"
-  - "coding-guidelines"
----
+# C++ Coding Guidelines
 
 ## Guiding Philosophy
 
@@ -59,6 +50,18 @@ tags:
 
 No other file extensions.
 
+### Include Order
+
+Group includes in the following order, with a blank line between groups.
+
+1. Standard C library headers using their C++ forms, such as `<cerrno>`.
+2. Standard C++ library headers.
+3. POSIX headers.
+4. Third-party C headers.
+5. Third-party C++ headers.
+
+Alphabetize headers within each group.
+
 ### Include Guards
 
 - Every header (`.h`, `.hpp`) must use an include guard named as the file name in all caps, dots replaced with underscores, with no added prefix or suffix, e.g., 
@@ -67,7 +70,7 @@ No other file extensions.
 
 ### File Naming
 
-- All source/header files: `snake_case`, all lowercase, use underscores, e.g.:
+- Use lowercase `snake_case` filenames for first-party source and header files.
     - `network_manager.h`, `data_loader.cpp`
 - No CamelCase, hyphens, or uppercase.
 
@@ -89,14 +92,16 @@ No other file extensions.
 
 ### Struct vs Class Semantics
 
-- Struct: For plain data (POD).
-    - Structs NEVER own resources, nor clean up.
-    - Always default-initializable to valid state.
+- Keep member declarations free of in-class initializers.
+- Struct: For plain data.
+    - Structs NEVER manually manage resources.
+    - Initialize aggregates at the point of use. Use `T value{}` when the zero-initialized state is valid, and provide explicit values when the initial state requires them.
     - No custom Big Five (destructor, copy constructor, etc.)
     - Never allocate struct on the heap (no `new StructType`). They must live on stack or inside containers/smart pointers.
     - Do not store pointers/references to struct instance for long-term use.
 - Class: For resource management.
     - Must define explicit constructor(s) and Big Five.
+    - Initialize class members through constructor initializer lists.
     - No raw pointers escape outside internal implementation; prefer smart pointers/containers.
 
 ### Function Parameters
@@ -127,10 +132,15 @@ No other file extensions.
 - Only use third-party containers (boost, absl, folly) with full documentation and technical review.
 - Never hand-write data structures for "preemptive optimization".
 
+### Data Representation
+
+- Prefer one canonical typed model for the same data in memory and in serialized forms, rather than parallel representations that can drift.
+
 ## Operational Semantics
 
 ### Control Flow
 
+- Keep startup orchestration and exit-status handling directly in `main`.
 - Strongly discourage the use of counting-based for-loops. Hard to read, hard to optimize.
 - Only allow `goto` for control flow in plain-POD non-owner code, never with objects needing destruction.
 - Use modern functional idioms (map/reduce/filter/apply_if) whenever possible.
@@ -142,6 +152,10 @@ No other file extensions.
 - Use C++20 coroutines for complex control flow.
     - Follow Python generator conventions (`co_yield` = `yield`, "delegating" = `yield from`).
     - Document coroutines in Pythonic style for zero cognitive gap.
+
+### Command-Line Interfaces
+
+- Use an established parser.
 
 ### Exceptions & Error Handling
 
@@ -166,15 +180,17 @@ No other file extensions.
 
 - All build/link flows use GCC-style CLI tools, preferably LLVM/Clang.
     - Assume availability of all GCC extensions.
-- Always specify all needed options/libraries, e.g.:  
+- Always specify all needed options/libraries, e.g.:
     - `-pthread` (threads)
-    - `-lc++` (clang libc++)
+    - `-stdlib=libc++` (clang libc++)
     - `-ldl` (dlopen)
+- Keep build commands explicit and consistent across supported platforms; avoid unnecessary probing.
 
-### Intermediate Representation
+### Third-Party Libraries
 
-- Always use LLVM IR (`.ll`, `.bc`) as the intermediate layer for cross-platform, analysis, optimization.
-- Never use native assembly.
+- Prefer mature, maintained third-party libraries for established functionality when they simplify the implementation.
+- Vendor header-only dependencies under `vendor/`.
+- Prefer shared (`.so`/`.dylib`) or static (`.a`) libraries and their headers available through common package managers when using compiled dependencies.
 
 ## Appendix: C++ Concepts vs Python Typing Constructs
 
@@ -189,7 +205,7 @@ No other file extensions.
 
 | C++ Concept                 | Example                       | Meaning                       | Python Typing Equivalent |
 |-----------------------------|-------------------------------|-------------------------------|--------------------------|
-| `std::integral<T>`          | `integral<int>`               | Is an integral (integer) type | `numbers.Integer`        |
+| `std::integral<T>`          | `integral<int>`               | Is an integral (integer) type | `numbers.Integral`       |
 | `std::signed_integral<T>`   | `signed_integral<int>`        | Is a signed integer type      |                          |
 | `std::unsigned_integral<T>` | `unsigned_integral<uint32_t>` | Is an unsigned integer type   |                          |
 | `std::floating_point<T>`    | `floating_point<double>`      | Is a floating point type      | `numbers.Real`           |
@@ -236,4 +252,3 @@ No other file extensions.
 | `std::assignable_from<T, U>` | `assignable_from<MyType&, int>` | lhs can be assigned rhs           |                          |
 | `std::swappable<T>`          | `swappable<MyType>`             | Can exchange values (swap)        |                          |
 | `std::swappable_with<T, U>`  | `swappable_with<A, B>`          | Can swap values with another type |                          |
-

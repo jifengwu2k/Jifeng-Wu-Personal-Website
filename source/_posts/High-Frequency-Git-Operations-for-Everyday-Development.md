@@ -7,6 +7,7 @@ tags:
   - "reference"
   - "systems"
   - "git"
+sticky: 8
 ---
 
 Here are some of the most frequent Git operations you may need in day-to-day development.

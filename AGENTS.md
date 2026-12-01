@@ -135,11 +135,7 @@ The blog contains recurring series. These are useful for natural-language groupi
 - `Paper-Reading-*` — paper reading notes / literature summaries
 - `Conversation-with-*` — conversations or interviews
 - `*-Financial-Statement` — monthly finance records
-- coding-guideline posts such as:
-  - `Python-Coding-Guidelines`
-  - `Shell-Coding-Guidelines`
-  - `YAML-Coding-Guidelines`
-  - `C-Coding-Guidelines`
+- coding guidelines: `source/_posts/Coding-Guidelines.md` and downloadable `AGENTS.md` files under `source/static/coding-guidelines/`
 
 If a user asks for “all paper-reading posts” or “financial records,” use these naming patterns plus front matter.
 

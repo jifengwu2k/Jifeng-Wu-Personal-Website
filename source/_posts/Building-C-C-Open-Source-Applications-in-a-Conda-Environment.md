@@ -9,7 +9,7 @@ tags:
   - "c++"
   - "conda"
   - "build-systems"
-sticky: 0.5
+sticky: 1
 ---
 
 ## Prerequisites
@@ -165,8 +165,6 @@ Clone `llvm-project`:
 ```bash
 git clone https://github.com/llvm/llvm-project.git
 ```
-
-Then see ["Using MLIR as a C++ Library with a Relocatable Install"](/2026/04/19/Using-MLIR-as-a-C++-Library-with-a-Relocatable-Install/)
 
 ### [ocaml+dune](https://dune.build/)
 
