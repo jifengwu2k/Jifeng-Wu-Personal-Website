@@ -48,7 +48,7 @@ outputs = model.generate(**inputs, max_new_tokens=20)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 ```
 
-When repurposing, fine-tuning, or optimizing a downloaded checkpoint directly—without `transformers`/`tokenizers` dispatch layers or monolithic `.safetensors` shards—unpack it into the layout specified in [Self-Contained Directory Structure for LLMs](/2026/12/08/Self-Contained-Directory-Structure-for-LLMs/) (`tokenizer.py`, `model.py`, and a `state_dict`-mirrored `weights/` tree).
+When repurposing, fine-tuning, or optimizing a downloaded checkpoint directly—without `transformers`/`tokenizers` dispatch layers or monolithic `.safetensors` shards—unpack it into the layout specified in [Self-Contained Directory Structure for Deep Learning Models](/2026/12/08/Self-Contained-Directory-Structure-for-Deep-Learning-Models/) (`model.py`, a `state_dict`-mirrored `weights/` tree, and `tokenizer.py`).
 
 ## 2. `llama.cpp`: Portable Local Inference and GGUF
 
