@@ -37,14 +37,20 @@ date,name,amount
 2026-12-10,RUNPODIO,-25.00
 2026-12-11,OPENROUTER INC,-56.97
 2026-12-11,RUNPODIO,-25.00
+2026-12-14,CAINIAO SINGAPORE 12/11,-13.85
+2026-12-14,RUNPODIO,-25.00
+2026-12-17,TRIP.COM,-143.48
+2026-12-17,TRIP.COM,-168.11
+2026-12-19,BOOKING.COM,-166.88
 ```
 
-Total: -2405.32
+Total: -2922.64
 
-Note: AI-related spending in 2026-12 (month-to-date) totaled $376.23:
+Note: AI-related spending in 2026-12 (month-to-date) totaled $426.23:
 
 - Abliteration AI: $20.00
 - Google: $107.99
 - OpenAI: $153.00
 - OpenRouter: $85.46
+- RUNPODIO: $50.00
 - Tavily AI: $9.78
