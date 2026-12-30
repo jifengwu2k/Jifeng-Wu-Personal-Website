@@ -16,7 +16,6 @@ tags:
   - "pytorch"
   - "machine-learning"
   - "systems"
-sticky: 4
 excerpt: "How Hugging Face model repositories work, how to load and serve them with Transformers, and how llama.cpp, vLLM execute them across local and high-throughput environments."
 ---
 

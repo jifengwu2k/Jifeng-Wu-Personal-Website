@@ -9,7 +9,6 @@ tags:
   - "c++"
   - "conda"
   - "build-systems"
-sticky: 1
 ---
 
 ## Prerequisites

@@ -1,7 +1,7 @@
 ---
 title: Personal Digital Governance Policy
 date: 2026-04-05
-updated: 2026-04-05
+updated: 2026-12-29
 categories:
   - "Reflections"
 tags:
@@ -34,9 +34,13 @@ Major digital artifacts I create fall into two categories: **storage artifacts**
 
 These digital artifacts are intended for archival storage:
 
-- **Quipu**: an auditable trail of work and life, including records of ongoing projects, drafts, notes, commitments, and other materials needed to understand continuity.
-  - The Quipu contains an `AGENTS.md` file so that agents such as pi, Codex, Claude Code, and similar systems can perform natural-language queries against its contents.
-- **Secrets**: accounts, passwords, PEM keys, etc.
+- **Agentic systems**: file-based, Git-backed knowledge systems with `AGENTS.md` instructions that enable coding agents to read, update, and query records using ordinary filesystem tools:
+  - **`~/quipu/`**: an ongoing, auditable record of work and life comprising active to-dos in `current.md`, monthly notes, and a dated historical `archive/`.
+  - **`~/teiohate/`**: durable, resumable context for long-running work threads and their logged work hours.
+  - **`~/wampum/`**: an index of persistent contacts in `phonebook.jsonl` alongside dated one-to-one correspondence records.
+  - **`~/noodin/`**: a greppable, plaintext archive of unstructured signals filed by original creation date and provenance.
+  - **`~/owena/`**: a workspace for drafting public and shared content, adapting it across platforms and languages, and recording publications and public engagement.
+- **Secrets**: accounts, API keys, cards, PEMs, etc.
 
 ### Dissemination Artifacts
 
@@ -57,7 +61,6 @@ Major digital platforms I use fall into three categories: **storage platforms**,
 
 These digital platforms are intended for archival storage:
 
-- External hard drive
 - rsync.net
 
 The rsync.net SSH username and password are distributed to family members, trusted friends, and other trusted people.
@@ -82,30 +85,25 @@ Whenever possible, all dissemination platforms should link to one another so tha
 All personal devices, whether at home, at work, or elsewhere, are ephemeral platforms:
 
 - Mobile phone
-- Laptop
-- Desktop
+- Computer
 - Other personal computing devices
 
-Ephmeral platforms are **not** password-protected. Anything stored on ephemeral platforms should be assumed vulnerable to loss, theft, compromise, casual access, or replacement.
+Ephemeral platforms are **not** password-protected. Anything stored on ephemeral platforms should be assumed vulnerable to loss, theft, compromise, casual access, or replacement.
 
 ## Matching Digital Artifacts to Digital Platforms
 
-### Quipu
+### Agentic Systems
 
 **Primary digital platform:**
-- A Git repository within rsync.net
+- Git repositories within rsync.net
 
 **Backup and replication:**
-- Cloned to an external hard drive
 - Cloned to ephemeral platforms on demand
 
 ### Secrets
 
 **Primary digital platform:**
 - A Git repository within rsync.net
-
-**Backup and replication:**
-- Cloned to an external hard drive
 
 **Access model:**
 - Access individual files on ephemeral devices only on demand
@@ -142,7 +140,7 @@ Memos should be released with polished text on the personal website.
 ### Essays
 
 **Primary digital platform:**
-- Substack
+- Personal website
 
 **Public announcement:**
 - Publish announcement posts with polished text to LinkedIn, X, and the personal website
@@ -156,6 +154,13 @@ Essays cover philosophical writings, life philosophy, metaphysical reflections, 
 
 **Public announcement:**
 - Publish announcement posts with polished text to LinkedIn, X, and the personal website
+
+## Active Subscriptions
+
+- Google AI Ultra (20 TB): monthly $99.99
+- Walmart+: annual $98
+- rsync.net: annual $36.86
+- BandwagonHost: annual $49.99
 
 ## What Trusted People Should Do If I Die or Become Incapacitated
 

@@ -9,6 +9,7 @@ tags:
   - "systems"
   - "web"
   - "linux"
+sticky: 4
 excerpt: Two zero-middleware HTTPS deployment workflows for internet-facing services on changing hosts or public IPs—explicit-trust self-signed certificates vs. monthly Public CA certificates.
 ---
 

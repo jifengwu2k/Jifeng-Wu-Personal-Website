@@ -11,18 +11,19 @@ tags:
   - "python"
   - "shell"
 sticky: 16
-excerpt: "Language-specific coding guidelines for C++, Python, and Shell, available for download as standalone AGENTS.md files."
+excerpt: "Language-specific coding guidelines, available for download as standalone AGENTS.md files."
 ---
 
 Language-specific coding conventions and environment expectations are maintained as standalone `AGENTS.md` files that you can drop directly into a project root for human contributors and coding agents.
 
 ## Download `AGENTS.md`
 
-| Language | Download | View Raw | Quick Fetch |
-|---|---|---|---|
-| **C++** | <a href="/static/coding-guidelines/cpp/AGENTS.md" download="AGENTS.md">Download AGENTS.md</a> | [View](/static/coding-guidelines/cpp/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/cpp/AGENTS.md -o AGENTS.md` |
-| **Python** | <a href="/static/coding-guidelines/python/AGENTS.md" download="AGENTS.md">Download AGENTS.md</a> | [View](/static/coding-guidelines/python/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/python/AGENTS.md -o AGENTS.md` |
-| **Shell** | <a href="/static/coding-guidelines/shell/AGENTS.md" download="AGENTS.md">Download AGENTS.md</a> | [View](/static/coding-guidelines/shell/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/shell/AGENTS.md -o AGENTS.md` |
+| Language | View Raw | Quick Fetch |
+|---|---|---|
+| **C++** | [View](/static/coding-guidelines/cpp/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/cpp/AGENTS.md -o AGENTS.md` |
+| **Python** | [View](/static/coding-guidelines/python/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/python/AGENTS.md -o AGENTS.md` |
+| **Shell** | [View](/static/coding-guidelines/shell/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/shell/AGENTS.md -o AGENTS.md` |
+| **Web Scraping** | [View](/static/coding-guidelines/web-scraping/AGENTS.md) | `curl -fsSL https://jifengwu2k.github.io/static/coding-guidelines/web-scraping/AGENTS.md -o AGENTS.md` |
 
 ## Overview by Language
 
@@ -43,3 +44,9 @@ Language-specific coding conventions and environment expectations are maintained
 - **POSIX String & Pipeline Idioms**: Parameter expansion suffix stripping (`${s%%"$sep"*}`, `${s%"$sep"*}`), `{ cmd1; cmd2; } | next` grouping, and `find ... -print0 | xargs -0` for arbitrary filenames.
 - **Concurrency & Process Management**: GNU `parallel` (`--ungroup`, `-j`, `--halt soon,fail=1`, `bash -c ::: ...`), `ps aux | grep ... | grep -v grep | awk '{print $2}'` process cleanup, and `cat ... | dd of=... status=progress` streaming.
 - **CLI Parsing**: Standard POSIX `getopts` with leading `:` optstrings (`while getopts ':abc:d:' name`).
+
+### Web Scraping
+
+- **Snapshot-first Workflow**: Save raw snapshots first and parse later; spot-check representative pages before designing to map structural variability, missing fields, and edge cases.
+- **Faithful Raw Layer**: Mirror the page's headings and groupings 1:1 for traceability; preserve original display strings and allow null for absent fields—no lossy cleanup, type coercion, or derived values—deferring domain normalization downstream.
+- **DOM-driven Extraction**: Prefer DOM anchors and XPath over regex or ad-hoc string operations; traverse root-to-child nodes in one pass; validate extractors across the corpus (null coverage, suspicious values) and refine scripts, schemas, and data iteratively.

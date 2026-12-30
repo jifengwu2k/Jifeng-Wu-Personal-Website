@@ -13,7 +13,7 @@ tags:
   - "python"
   - "huggingface"
   - "data-structures"
-sticky: 3
+sticky: 8
 excerpt: "An explicit, self-contained directory structure for deep learning models—lean PyTorch modules, a state_dict-mirrored weight tree, and LLM-specific embedded byte-level tokenization—for humans and agents to read and modify directly."
 ---
 
