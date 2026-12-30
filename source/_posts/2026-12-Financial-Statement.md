@@ -46,11 +46,11 @@ date,name,amount
 
 Total: -2837.47
 
-Note: AI-related spending in 2026-12 (month-to-date) totaled $449.80 (net of a $1.43 Google credit):
+Note: AI-related spending in 2026-12 (month-to-date) totaled 449.80 (net of a 1.43 Google credit):
 
-- Abliteration AI: $20.00
-- Google: $106.56 (net of $1.43 credit)
-- OpenAI: $153.00
-- OpenRouter: $85.46
-- RUNPODIO: $75.00
-- Tavily AI: $9.78
+- Abliteration AI: 20.00
+- Google: 106.56 (net of 1.43 credit)
+- OpenAI: 153.00
+- OpenRouter: 85.46
+- RUNPODIO: 75.00
+- Tavily AI: 9.78

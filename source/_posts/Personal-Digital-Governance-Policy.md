@@ -157,10 +157,13 @@ Essays cover philosophical writings, life philosophy, metaphysical reflections, 
 
 ## Active Subscriptions
 
-- Google AI Ultra (20 TB): monthly $99.99
-- Walmart+: annual $98
-- rsync.net: annual $36.86
-- BandwagonHost: annual $49.99
+- Rent a Mac: monthly 119 USD
+- Google AI Ultra (20 TB): monthly 99.99 USD
+- Freedom Mobile: monthly 50.40 CAD
+- ZeroSSL: annual 179.90 USD
+- BandwagonHost: annual 99.99 USD
+- Walmart+: annual 98 USD
+- rsync.net: annual 36.86 USD
 
 ## What Trusted People Should Do If I Die or Become Incapacitated
 
